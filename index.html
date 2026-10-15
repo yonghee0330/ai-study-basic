@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="부천 AI 특공대 1기 · AI 공부를 위한 기초 수업 4강">
+<title>부천 AI 특공대 1기</title>
+<style>
+/* Layout: 코스 본 페이지와 같은 종이 질감 + 두꺼운 외곽선. 히어로 → 4강 목록 → 학습 방법 → 시작 버튼 */
+:root{--paper:#f6f1e6;--sheet:#fffdf7;--ink:#262936;--muted:#62656e;--yellow:#f3c64e;--mint:#9ad7c5;--coral:#ed7868;--blue:#79a9e8;--max:1080px;
+--font:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65;word-break:keep-all}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:var(--max);margin:auto;padding-inline:24px}
+.top{border-bottom:3px solid var(--ink);background:var(--paper)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:16px;font-weight:950;letter-spacing:.03em}
+.mark{display:grid;place-items:center;width:36px;height:36px;border:3px solid var(--ink);border-radius:8px;background:var(--yellow);font-size:14px}
+.top .rule{flex:1;height:3px;background:var(--ink)}
+.top small{font-size:13px;letter-spacing:.06em;white-space:nowrap}
+.hero{border-bottom:2px solid var(--ink);padding-block:72px 64px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:950;letter-spacing:.08em;margin:0}
+.eyebrow:before{content:"";width:26px;height:4px;border-radius:99px;background:var(--coral)}
+h1{font-size:clamp(46px,8vw,92px);line-height:1.03;letter-spacing:-.065em;margin:22px 0 26px;text-wrap:balance}
+.hl{box-shadow:inset 0 -.22em 0 var(--yellow)}
+.lead{font-size:20px;max-width:640px;color:#4f535d;margin:0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pill{border:2px solid var(--ink);border-radius:999px;background:var(--sheet);padding:7px 13px;font-size:13px;font-weight:850}
+.cta{display:inline-block;margin-top:34px;border:3px solid var(--ink);border-radius:14px;background:var(--yellow);padding:16px 28px;font-size:18px;font-weight:950;text-decoration:none;box-shadow:5px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:7px 8px 0 var(--ink)}
+section{padding-block:72px;border-bottom:2px solid var(--ink)}
+.tag{font-size:13px;font-weight:950;letter-spacing:.1em;color:#444955}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-.05em;margin:8px 0 32px;text-wrap:balance}
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.lesson{display:flex;flex-direction:column;gap:10px;height:100%;background:var(--sheet);border:2px solid var(--ink);border-top-width:10px;border-radius:18px;padding:24px;text-decoration:none;box-shadow:4px 5px 0 rgba(38,41,54,.14);transition:transform .15s,box-shadow .15s}
+.lesson:hover{transform:translate(-2px,-2px);box-shadow:7px 8px 0 rgba(38,41,54,.2)}
+.lessons li:nth-child(1) .lesson{border-top-color:var(--yellow)}
+.lessons li:nth-child(2) .lesson{border-top-color:var(--mint)}
+.lessons li:nth-child(3) .lesson{border-top-color:var(--blue)}
+.lessons li:nth-child(4) .lesson{border-top-color:var(--coral)}
+.lesson .no{font-size:13px;font-weight:950;letter-spacing:.08em;color:#b84639}
+.lesson h3{font-size:26px;line-height:1.2;margin:0;letter-spacing:-.03em}
+.lesson p{margin:0;color:var(--muted);font-size:16px}
+.lesson .lab{margin-top:auto;padding-top:8px;font-size:14px;font-weight:850}
+.lesson .go{font-weight:950;font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how div{border-top:3px solid var(--ink);padding-top:16px}
+.how b{display:block;font-size:20px;margin-bottom:4px}
+.how span{color:var(--muted);font-size:15px}
+.end{background:var(--mint);text-align:center;border-bottom:0}
+.end h2{margin-bottom:8px}
+.end p{margin:0 auto;max-width:480px}
+footer{background:var(--yellow);border-top:3px solid var(--ink);padding-block:26px;font-weight:900}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:720px){.lessons,.how{grid-template-columns:minmax(0,1fr)}.hero{padding-block:52px 48px}section{padding-block:52px}.top .rule{display:none}.top .wrap{justify-content:space-between}.lead{font-size:18px}.cta{display:block;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+
+<header class="top"><div class="wrap"><span class="mark">AI</span><span>부천 AI 특공대 1기</span><span class="rule"></span><small>AI 기초 체크</small></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">부천 AI 특공대 1기 · AI 기초 체크</p>
+<h1>AI 공부를 위한<br><span class="hl">기초 수업</span></h1>
+<p class="lead">본격적으로 AI를 공부하기 전에 알아 둘 기초를 네 강으로 정리했습니다. 읽고, 직접 해 보면서 1강부터 4강까지 순서대로 이어서 보세요.</p>
+<div class="meta"><span class="pill">총 4강</span><span class="pill">강마다 직접 실습</span><span class="pill">영업 업무 사례</span></div>
+<a class="cta" href="lesson-1.html">1강 시작하기 →</a>
+</div></div>
+
+<section id="lessons"><div class="wrap">
+<span class="tag">CURRICULUM</span>
+<h2>배울 내용</h2>
+<ol class="lessons">
+<li><a class="lesson" href="lesson-1.html"><span class="no">1강</span><h3>AI Fluency 4D</h3><p>위임, 설명, 분별, 책임. 네 가지 질문으로 AI와 일을 나누는 기본 틀을 익힙니다.</p><span class="lab">실습 · 내 업무 4D 설계</span><span class="go">1강 보기 →</span></a></li>
+<li><a class="lesson" href="lesson-2.html"><span class="no">2강</span><h3>프롬프트 기초</h3><p>역할, 맥락, 작업, 제약, 예시. 다섯 조각으로 업무 브리프처럼 요청하는 법을 배웁니다.</p><span class="lab">실습 · 프롬프트 조립기</span><span class="go">2강 보기 →</span></a></li>
+<li><a class="lesson" href="lesson-3.html"><span class="no">3강</span><h3>마크다운 기초</h3><p>제목, 목록, 강조, 코드. 간단한 기호로 요청과 결과물의 구조를 잡습니다.</p><span class="lab">실습 · 실시간 마크다운 미리보기</span><span class="go">3강 보기 →</span></a></li>
+<li><a class="lesson" href="lesson-4.html"><span class="no">4강</span><h3>책임감 있는 AI 활용</h3><p>사실, 개인정보, 공정성, 공개 범위. AI에 맡기기 전에 확인할 네 가지를 점검합니다.</p><span class="lab">실습 · 업무 위험도 점검</span><span class="go">4강 보기 →</span></a></li>
+</ol>
+</div></section>
+
+<section><div class="wrap">
+<span class="tag">HOW TO STUDY</span>
+<h2>이렇게 학습하세요</h2>
+<div class="how">
+<div><b>읽기</b><span>각 강의 위쪽의 개념과 비교 사례를 먼저 훑어 봅니다.</span></div>
+<div><b>해 보기</b><span>실습 영역에 내 업무를 넣어 결과를 만들고 복사해 둡니다.</span></div>
+<div><b>다음 강의로</b><span>페이지 맨 아래의 버튼을 누르면 다음 강의로 이어집니다.</span></div>
+</div>
+</div></section>
+
+<section class="end"><div class="wrap">
+<h2>준비됐나요?</h2>
+<p>1강부터 시작해 4강까지 이어서 보세요.</p>
+<a class="cta" href="lesson-1.html">1강 시작하기 →</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>부천 AI 특공대 1기</span><span>읽고 끝내지 말고, 내 업무로 테스트하세요.</span></div></footer>
+</body></html>
