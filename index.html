@@ -27,6 +27,14 @@ h1{font-size:clamp(46px,8vw,92px);line-height:1.03;letter-spacing:-.065em;margin
 .cta{display:inline-block;margin-top:34px;border:3px solid var(--ink);border-radius:14px;background:var(--yellow);padding:16px 28px;font-size:18px;font-weight:950;text-decoration:none;box-shadow:5px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .cta:hover{transform:translate(-2px,-2px);box-shadow:7px 8px 0 var(--ink)}
 section{padding-block:72px;border-bottom:2px solid var(--ink)}
+.notice{background:var(--yellow);border-bottom:2px solid var(--ink)}
+.notice .wrap{display:flex;align-items:center;gap:16px;padding-block:16px;flex-wrap:wrap}
+.notice-tag{border:2px solid var(--ink);border-radius:999px;background:var(--sheet);padding:3px 11px;font-size:12px;font-weight:950;letter-spacing:.04em}
+.notice p{margin:0;flex:1;min-width:240px;line-height:1.45}
+.notice p b{display:block;font-size:17px}
+.notice p span{font-size:14px;color:#4b4f59}
+.notice a{font-weight:950;text-decoration:none;white-space:nowrap}
+.notice a:hover{text-decoration:underline}
 .tag{font-size:13px;font-weight:950;letter-spacing:.1em;color:#444955}
 h2{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-.05em;margin:8px 0 32px;text-wrap:balance}
 .lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
@@ -65,6 +73,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="meta"><span class="pill">총 4강</span><span class="pill">강마다 직접 실습</span><span class="pill">영업 업무 사례</span></div>
 <a class="cta" href="lesson-1.html">1강 시작하기 →</a>
 </div></div>
+
+<aside class="notice"><div class="wrap"><span class="notice-tag">특별판 웨비나</span><p><b>12월 19일(토) 저녁 7시 30분 · 온라인 90분 · 왜 내 AI는 멍청할까?</b><span>AI 특공대 10회 과정의 핵심만 모은 특별판, 회비 1만원 · 동료도 함께 들을 수 있어요</span></p><a href="webinar.html">자세히 보기 →</a></div></aside>
 
 <section id="lessons"><div class="wrap">
 <span class="tag">CURRICULUM</span>
