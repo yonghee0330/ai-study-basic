@@ -619,16 +619,35 @@ document.querySelectorAll('[data-share]').forEach(function(btn){
     if(!ENDPOINT){say('신청서 연결을 준비 중입니다. 잠시 뒤에 다시 시도해 주세요.');return}
     var data={name:name,email:email,payer:payer,source:f.source.value,task:f.task.value.trim(),question:f.question.value.trim(),from:from,page:location.pathname};
     btn.disabled=true; var label=btn.textContent; btn.textContent='보내는 중…';
-    fetch(ENDPOINT,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
-      .then(function(r){return r.json()})
+    // 신청 서버가 한동안 쉬다 처음 깨어나면 늦거나 실패할 수 있어, 한 번은 조용히 다시 보낸다.
+    // (첫 요청이 실제로는 기록됐다면 시트에 같은 신청이 두 줄 생길 수 있다 — 운영 때 지운다.)
+    var BAD_INPUT='필수 항목을 확인해 주세요.';
+    function send(ms){
+      var ctl=window.AbortController?new AbortController():null, timer=ctl&&setTimeout(function(){ctl.abort()},ms);
+      return fetch(ENDPOINT,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl&&ctl.signal})
+        .then(function(r){return r.json()})
+        .then(function(j){
+          if(timer) clearTimeout(timer);
+          if(!j||j.result!=='success') throw new Error(j&&j.message||'fail');
+          return j;
+        },function(e){ if(timer) clearTimeout(timer); throw e; });
+    }
+    send(15000)
+      .catch(function(e){
+        if(e&&e.message===BAD_INPUT) throw e;
+        btn.textContent='조금만 기다려 주세요…';
+        return new Promise(function(r){setTimeout(r,1500)}).then(function(){return send(30000)});
+      })
       .then(function(j){
-        if(!j||j.result!=='success') throw new Error(j&&j.message||'fail');
         var acc=j.account||ACCOUNT;
         done.querySelector('.account').textContent=acc;
         if(j.account&&j.account.indexOf(ACCOUNT_NO)<0) copyBtn.hidden=true;
         body.hidden=true; done.hidden=false; form.scrollIntoView({behavior:'smooth',block:'start'});
       })
-      .catch(function(){ say('신청이 전송되지 않았어요. 잠시 뒤에 다시 눌러 주세요.'); btn.disabled=false; btn.textContent=label; });
+      .catch(function(e){
+        say(e&&e.message===BAD_INPUT?BAD_INPUT:'신청이 전송되지 않았어요. 잠시 뒤에 다시 눌러 주세요.');
+        btn.disabled=false; btn.textContent=label;
+      });
   });
 })();
 </script>
